@@ -37,6 +37,7 @@ public class DeliveryApp {
                     showBoxContent();
                     break;
                 case 0:
+                    System.out.println("Программа завершена.");
                     running = false;
                     break;
                 default:
@@ -74,21 +75,26 @@ public class DeliveryApp {
 
         if (type == 1) {
             StandardParcel parcel = new StandardParcel(description, weight, deliveryAddress, sendDay);
-            allParcels.add(parcel);
-            standardBox.addParcel(parcel);
+            if (standardBox.addParcel(parcel)) {
+                allParcels.add(parcel);
+                System.out.println("Посылка добавлена.");
+            }
         } else if (type == 2) {
             FragileParcel parcel = new FragileParcel(description, weight, deliveryAddress, sendDay);
-            allParcels.add(parcel);
-            trackableParcels.add(parcel);
-            fragileBox.addParcel(parcel);
+            if (fragileBox.addParcel(parcel)) {
+                allParcels.add(parcel);
+                trackableParcels.add(parcel);
+                System.out.println("Посылка добавлена.");
+            }
         } else {
             System.out.println("Введите срок хранения в днях:");
             int timeToLive = Integer.parseInt(scanner.nextLine());
             PerishableParcel parcel = new PerishableParcel(description, weight, deliveryAddress, sendDay, timeToLive);
-            allParcels.add(parcel);
-            perishableBox.addParcel(parcel);
+            if (perishableBox.addParcel(parcel)) {
+                allParcels.add(parcel);
+                System.out.println("Посылка добавлена.");
+            }
         }
-        System.out.println("Посылка добавлена.");
     }
 
     private static void sendParcels() {
